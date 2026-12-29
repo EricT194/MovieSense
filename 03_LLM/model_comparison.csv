@@ -1,0 +1,4 @@
+approach,accuracy,macro_f1,en_macro_f1,ms_macro_f1,mean_latency_ms,reviews_per_s,device
+Baseline TF-IDF + logistic regression,0.8,0.7995,0.8699,0.7287,0.339,14584.0,CPU
+LLM zero_shot,0.945,0.945,0.97,0.92,193.8869,4.776,Tesla T4 GPU
+LLM few_shot,0.945,0.945,0.95,0.9399,576.2892,1.5913,Tesla T4 GPU

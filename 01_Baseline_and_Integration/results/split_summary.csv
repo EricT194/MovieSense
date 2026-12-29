@@ -1,0 +1,13 @@
+split,language,label,records
+train,ms,0,230
+train,en,0,230
+train,en,1,230
+train,ms,1,230
+validation,en,0,49
+validation,ms,1,49
+validation,en,1,49
+validation,ms,0,49
+test,en,0,50
+test,ms,1,50
+test,en,1,50
+test,ms,0,50

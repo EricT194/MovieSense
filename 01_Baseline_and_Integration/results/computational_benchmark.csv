@@ -1,0 +1,22 @@
+metric,mode,group,unit,observations,value,mean,median,sample_std,p95,min,max,status,notes
+training_fit,selected_replica,overall,s,5,,0.0745286,0.0752349,0.0017677230156333866,0.07592802,0.0715529,0.0760552,measured,"One selected-configuration fit, inclusive of TF-IDF and classifier."
+phase4_search_training_time,historical,overall,s,0,,,,,,,,unavailable,The full Phase 4 search was not timed.
+model_load,first_observed,overall,ms,1,,178.3649,178.3649,,,178.3649,178.3649,measured,Filesystem cache not reset.
+model_load,repeated,overall,ms,9,,53.548744444444445,53.8725,1.5107415406937672,55.52312,51.3074,55.5706,measured,Filesystem cache not reset.
+inference_single,model_only,overall,ms,1000,,0.3393758,0.2992,0.12825652853352718,0.5464799999999995,0.2387,1.4513,measured,
+inference_single,model_only,en,ms,500,,0.411133,0.36795,0.14874542714043473,0.6655949999999999,0.2679,1.4513,measured,
+inference_single,model_only,ms,ms,500,,0.2676186,0.26285000000000003,0.022099963139823632,0.30315499999999984,0.2387,0.4415,measured,
+inference_batch,model_only,overall,ms,20,,13.713365,13.0419,2.420715005351018,19.98996,12.2714,21.4731,measured,
+batch_throughput,model_only,overall,reviews/s,0,14584.312457226946,,,,,,,measured,4000 reviews divided by total time across 20 batches.
+inference_single,with_cleaner,overall,ms,1000,,0.3631418,0.3113,0.15445455604365527,0.602035,0.2462,1.6948,measured,
+inference_single,with_cleaner,en,ms,500,,0.4476516,0.3896,0.18122446123008967,0.7630149999999998,0.2773,1.6948,measured,
+inference_single,with_cleaner,ms,ms,500,,0.278632,0.27335,0.024606604519355042,0.316815,0.2462,0.4948,measured,
+inference_batch,with_cleaner,overall,ms,20,,15.85263,14.66045,3.800823216523383,22.949620000000007,13.8846,30.075,measured,
+batch_throughput,with_cleaner,overall,reviews/s,0,12616.203115823684,,,,,,,measured,4000 reviews divided by total time across 20 batches.
+artifact_size,saved_joblib,overall,bytes,0,202601,,,,,,,measured,
+artifact_size,saved_joblib,overall,MiB,0,0.19321537017822266,,,,,,,measured,
+process_rss_first_load,before,overall,MiB,0,195.125,,,,,,,measured,
+process_rss_first_load,after,overall,MiB,0,208.375,,,,,,,measured,
+sampled_process_rss,training_fit,overall,MiB,5,212.8671875,212.68125,212.66015625,0.10731884263434358,212.82578125,212.59765625,212.8671875,measured,"Sampled maximum, not exact peak."
+sampled_process_rss,batch_model_only,overall,MiB,16,212.890625,212.887451171875,212.890625,0.007969611626212174,212.890625,212.8671875,212.890625,measured,"Sampled maximum, not exact peak."
+sampled_process_rss,batch_with_cleaner,overall,MiB,17,212.89453125,212.89154411764707,212.89453125,0.008460595263908393,212.89453125,212.8671875,212.89453125,measured,"Sampled maximum, not exact peak."

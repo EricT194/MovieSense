@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large model weights and checkpoints
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+pytorch_model*.bin
+checkpoint-*/
+checkpoints/
+
+# Credentials and temporary files
+*.pem
+*.key
+*.log
+.DS_Store

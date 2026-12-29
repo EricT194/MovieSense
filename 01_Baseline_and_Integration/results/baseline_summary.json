@@ -1,0 +1,744 @@
+{
+  "schema_version": 1,
+  "model": {
+    "name": "TF-IDF + Logistic Regression",
+    "artifact": "models/baseline_pipeline.joblib",
+    "sha256": "38686d1acd58cc109d7c423832e67017cc9e258c62eee65004040548b192df4e",
+    "configuration": {
+      "run_id": "A-C10-df1",
+      "configuration": "A",
+      "feature_description": "Word unigrams",
+      "C": 10.0,
+      "min_df": 1,
+      "features": 13286,
+      "overall_macro_f1": 0.8210512586409286,
+      "english_macro_f1": 0.8162499999999999,
+      "malay_macro_f1": 0.8256410256410256,
+      "weaker_language_macro_f1": 0.8162499999999999
+    },
+    "classifier": {
+      "solver": "liblinear",
+      "penalty": "l2",
+      "C": 10.0,
+      "max_iter": 1000
+    },
+    "vectorizers": [
+      {
+        "name": "tfidf",
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 1,
+        "max_features": 30000,
+        "features": 13286,
+        "lowercase": true,
+        "norm": "l2",
+        "smooth_idf": true,
+        "token_pattern": "(?u)\\b\\w+(?:[’']\\w+)*\\b"
+      }
+    ],
+    "random_seed": 42,
+    "label_mapping": {
+      "0": "Negative",
+      "1": "Positive"
+    },
+    "probability_calibration": "No post-hoc calibration was performed or assessed."
+  },
+  "dataset": {
+    "sources": [
+      {
+        "language": "en",
+        "name": "Stanford IMDb Large Movie Review Dataset",
+        "url": "https://huggingface.co/datasets/stanfordnlp/imdb"
+      },
+      {
+        "language": "ms",
+        "name": "Malaya IMDb Movie Review Sentences",
+        "url": "https://github.com/niarepo/Malay-Dataset/blob/master/sentiment/translate/multidomain-sentiment/bm-imdb.json"
+      }
+    ],
+    "split_counts": {
+      "train": 920,
+      "validation": 196,
+      "test": 200
+    },
+    "distribution": {
+      "train": {
+        "ms": {
+          "0": 230,
+          "1": 230
+        },
+        "en": {
+          "0": 230,
+          "1": 230
+        }
+      },
+      "validation": {
+        "en": {
+          "0": 49,
+          "1": 49
+        },
+        "ms": {
+          "1": 49,
+          "0": 49
+        }
+      },
+      "test": {
+        "en": {
+          "0": 50,
+          "1": 50
+        },
+        "ms": {
+          "1": 50,
+          "0": 50
+        }
+      }
+    },
+    "split_sha256": {
+      "train": "d6d816339f1c2c72181f2c58c013a3782982c75954c7718ca68e1fbdeccd743b",
+      "validation": "4ee3d28e184337b0686fa893c1e48b9412937296901ce5ee19ea2f3f39091b14",
+      "test": "15d0d07a62d6c8a4d4a9797a2cf294d26d739404c1da4e5c26751a94edd08206"
+    }
+  },
+  "evaluation": {
+    "score_units": "proportion",
+    "confusion_matrix_label_order": [
+      0,
+      1
+    ],
+    "confusion_matrix_axes": [
+      "actual",
+      "predicted"
+    ],
+    "validation": {
+      "overall": {
+        "reviews": 196,
+        "accuracy": 0.8214285714285714,
+        "macro_precision": 0.8241625538170745,
+        "macro_recall": 0.8214285714285714,
+        "macro_f1": 0.8210512586409286
+      },
+      "en": {
+        "reviews": 98,
+        "accuracy": 0.8163265306122449,
+        "macro_precision": 0.8168544013350021,
+        "macro_recall": 0.8163265306122449,
+        "macro_f1": 0.8162499999999999
+      },
+      "ms": {
+        "reviews": 98,
+        "accuracy": 0.826530612244898,
+        "macro_precision": 0.8333333333333333,
+        "macro_recall": 0.8265306122448979,
+        "macro_f1": 0.8256410256410256
+      }
+    },
+    "test": {
+      "overall": {
+        "reviews": 200,
+        "accuracy": 0.8,
+        "macro_precision": 0.803030303030303,
+        "macro_recall": 0.8,
+        "macro_f1": 0.7994987468671679,
+        "confusion_counts": {
+          "true_negative": 75,
+          "false_positive": 25,
+          "false_negative": 15,
+          "true_positive": 85
+        },
+        "confusion_matrix": [
+          [
+            75,
+            25
+          ],
+          [
+            15,
+            85
+          ]
+        ],
+        "classification_report": {
+          "Negative": {
+            "precision": 0.8333333333333334,
+            "recall": 0.75,
+            "f1_score": 0.7894736842105263,
+            "support": 100
+          },
+          "Positive": {
+            "precision": 0.7727272727272727,
+            "recall": 0.85,
+            "f1_score": 0.8095238095238095,
+            "support": 100
+          },
+          "macro avg": {
+            "precision": 0.803030303030303,
+            "recall": 0.8,
+            "f1_score": 0.7994987468671679,
+            "support": 200
+          },
+          "weighted avg": {
+            "precision": 0.8030303030303031,
+            "recall": 0.8,
+            "f1_score": 0.7994987468671678,
+            "support": 200
+          }
+        }
+      },
+      "en": {
+        "reviews": 100,
+        "accuracy": 0.87,
+        "macro_precision": 0.8713368125250903,
+        "macro_recall": 0.87,
+        "macro_f1": 0.8698828946051447,
+        "confusion_counts": {
+          "true_negative": 42,
+          "false_positive": 8,
+          "false_negative": 5,
+          "true_positive": 45
+        },
+        "confusion_matrix": [
+          [
+            42,
+            8
+          ],
+          [
+            5,
+            45
+          ]
+        ],
+        "classification_report": {
+          "Negative": {
+            "precision": 0.8936170212765957,
+            "recall": 0.84,
+            "f1_score": 0.865979381443299,
+            "support": 50
+          },
+          "Positive": {
+            "precision": 0.8490566037735849,
+            "recall": 0.9,
+            "f1_score": 0.8737864077669902,
+            "support": 50
+          },
+          "macro avg": {
+            "precision": 0.8713368125250903,
+            "recall": 0.87,
+            "f1_score": 0.8698828946051447,
+            "support": 100
+          },
+          "weighted avg": {
+            "precision": 0.8713368125250903,
+            "recall": 0.87,
+            "f1_score": 0.8698828946051447,
+            "support": 100
+          }
+        }
+      },
+      "ms": {
+        "reviews": 100,
+        "accuracy": 0.73,
+        "macro_precision": 0.7345981232150143,
+        "macro_recall": 0.73,
+        "macro_f1": 0.7286704853783539,
+        "confusion_counts": {
+          "true_negative": 33,
+          "false_positive": 17,
+          "false_negative": 10,
+          "true_positive": 40
+        },
+        "confusion_matrix": [
+          [
+            33,
+            17
+          ],
+          [
+            10,
+            40
+          ]
+        ],
+        "classification_report": {
+          "Negative": {
+            "precision": 0.7674418604651163,
+            "recall": 0.66,
+            "f1_score": 0.7096774193548387,
+            "support": 50
+          },
+          "Positive": {
+            "precision": 0.7017543859649122,
+            "recall": 0.8,
+            "f1_score": 0.7476635514018691,
+            "support": 50
+          },
+          "macro avg": {
+            "precision": 0.7345981232150143,
+            "recall": 0.73,
+            "f1_score": 0.7286704853783539,
+            "support": 100
+          },
+          "weighted avg": {
+            "precision": 0.7345981232150143,
+            "recall": 0.73,
+            "f1_score": 0.7286704853783539,
+            "support": 100
+          }
+        }
+      }
+    }
+  },
+  "benchmark": {
+    "measurements": {
+      "training_fit": {
+        "selected_replica": {
+          "overall": {
+            "unit": "s",
+            "status": "measured",
+            "notes": "One selected-configuration fit, inclusive of TF-IDF and classifier.",
+            "observations": 5,
+            "value": null,
+            "mean": 0.0745286,
+            "median": 0.0752349,
+            "sample_std": 0.0017677230156333866,
+            "p95": 0.07592802,
+            "min": 0.0715529,
+            "max": 0.0760552
+          }
+        }
+      },
+      "phase4_search_training_time": {
+        "historical": {
+          "overall": {
+            "unit": "s",
+            "status": "unavailable",
+            "notes": "The full Phase 4 search was not timed.",
+            "observations": 0,
+            "value": null,
+            "mean": null,
+            "median": null,
+            "sample_std": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "model_load": {
+        "first_observed": {
+          "overall": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "Filesystem cache not reset.",
+            "observations": 1,
+            "value": null,
+            "mean": 178.3649,
+            "median": 178.3649,
+            "sample_std": null,
+            "p95": null,
+            "min": 178.3649,
+            "max": 178.3649
+          }
+        },
+        "repeated": {
+          "overall": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "Filesystem cache not reset.",
+            "observations": 9,
+            "value": null,
+            "mean": 53.548744444444445,
+            "median": 53.8725,
+            "sample_std": 1.5107415406937672,
+            "p95": 55.52312,
+            "min": 51.3074,
+            "max": 55.5706
+          }
+        }
+      },
+      "inference_single": {
+        "model_only": {
+          "overall": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "",
+            "observations": 1000,
+            "value": null,
+            "mean": 0.3393758,
+            "median": 0.2992,
+            "sample_std": 0.12825652853352718,
+            "p95": 0.5464799999999995,
+            "min": 0.2387,
+            "max": 1.4513
+          },
+          "en": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "",
+            "observations": 500,
+            "value": null,
+            "mean": 0.411133,
+            "median": 0.36795,
+            "sample_std": 0.14874542714043473,
+            "p95": 0.6655949999999999,
+            "min": 0.2679,
+            "max": 1.4513
+          },
+          "ms": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "",
+            "observations": 500,
+            "value": null,
+            "mean": 0.2676186,
+            "median": 0.26285000000000003,
+            "sample_std": 0.022099963139823632,
+            "p95": 0.30315499999999984,
+            "min": 0.2387,
+            "max": 0.4415
+          }
+        },
+        "with_cleaner": {
+          "overall": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "",
+            "observations": 1000,
+            "value": null,
+            "mean": 0.3631418,
+            "median": 0.3113,
+            "sample_std": 0.15445455604365527,
+            "p95": 0.602035,
+            "min": 0.2462,
+            "max": 1.6948
+          },
+          "en": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "",
+            "observations": 500,
+            "value": null,
+            "mean": 0.4476516,
+            "median": 0.3896,
+            "sample_std": 0.18122446123008967,
+            "p95": 0.7630149999999998,
+            "min": 0.2773,
+            "max": 1.6948
+          },
+          "ms": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "",
+            "observations": 500,
+            "value": null,
+            "mean": 0.278632,
+            "median": 0.27335,
+            "sample_std": 0.024606604519355042,
+            "p95": 0.316815,
+            "min": 0.2462,
+            "max": 0.4948
+          }
+        }
+      },
+      "inference_batch": {
+        "model_only": {
+          "overall": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "",
+            "observations": 20,
+            "value": null,
+            "mean": 13.713365,
+            "median": 13.0419,
+            "sample_std": 2.420715005351018,
+            "p95": 19.98996,
+            "min": 12.2714,
+            "max": 21.4731
+          }
+        },
+        "with_cleaner": {
+          "overall": {
+            "unit": "ms",
+            "status": "measured",
+            "notes": "",
+            "observations": 20,
+            "value": null,
+            "mean": 15.85263,
+            "median": 14.66045,
+            "sample_std": 3.800823216523383,
+            "p95": 22.949620000000007,
+            "min": 13.8846,
+            "max": 30.075
+          }
+        }
+      },
+      "batch_throughput": {
+        "model_only": {
+          "overall": {
+            "unit": "reviews/s",
+            "status": "measured",
+            "notes": "4000 reviews divided by total time across 20 batches.",
+            "observations": 0,
+            "value": 14584.312457226946,
+            "mean": null,
+            "median": null,
+            "sample_std": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "with_cleaner": {
+          "overall": {
+            "unit": "reviews/s",
+            "status": "measured",
+            "notes": "4000 reviews divided by total time across 20 batches.",
+            "observations": 0,
+            "value": 12616.203115823684,
+            "mean": null,
+            "median": null,
+            "sample_std": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "artifact_size": {
+        "saved_joblib": {
+          "bytes": {
+            "unit": "bytes",
+            "status": "measured",
+            "notes": "",
+            "observations": 0,
+            "value": 202601,
+            "mean": null,
+            "median": null,
+            "sample_std": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          },
+          "MiB": {
+            "unit": "MiB",
+            "status": "measured",
+            "notes": "",
+            "observations": 0,
+            "value": 0.19321537017822266,
+            "mean": null,
+            "median": null,
+            "sample_std": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "process_rss_first_load": {
+        "before": {
+          "overall": {
+            "unit": "MiB",
+            "status": "measured",
+            "notes": "",
+            "observations": 0,
+            "value": 195.125,
+            "mean": null,
+            "median": null,
+            "sample_std": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "after": {
+          "overall": {
+            "unit": "MiB",
+            "status": "measured",
+            "notes": "",
+            "observations": 0,
+            "value": 208.375,
+            "mean": null,
+            "median": null,
+            "sample_std": null,
+            "p95": null,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "sampled_process_rss": {
+        "training_fit": {
+          "overall": {
+            "unit": "MiB",
+            "status": "measured",
+            "notes": "Sampled maximum, not exact peak.",
+            "observations": 5,
+            "value": 212.8671875,
+            "mean": 212.68125,
+            "median": 212.66015625,
+            "sample_std": 0.10731884263434358,
+            "p95": 212.82578125,
+            "min": 212.59765625,
+            "max": 212.8671875
+          }
+        },
+        "batch_model_only": {
+          "overall": {
+            "unit": "MiB",
+            "status": "measured",
+            "notes": "Sampled maximum, not exact peak.",
+            "observations": 16,
+            "value": 212.890625,
+            "mean": 212.887451171875,
+            "median": 212.890625,
+            "sample_std": 0.007969611626212174,
+            "p95": 212.890625,
+            "min": 212.8671875,
+            "max": 212.890625
+          }
+        },
+        "batch_with_cleaner": {
+          "overall": {
+            "unit": "MiB",
+            "status": "measured",
+            "notes": "Sampled maximum, not exact peak.",
+            "observations": 17,
+            "value": 212.89453125,
+            "mean": 212.89154411764707,
+            "median": 212.89453125,
+            "sample_std": 0.008460595263908393,
+            "p95": 212.89453125,
+            "min": 212.8671875,
+            "max": 212.89453125
+          }
+        }
+      }
+    },
+    "environment": {
+      "measured_at_utc": "2026-12-22T19:17:03.967931+00:00",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+      "physical_cpu_cores_system": 6,
+      "logical_processors_system": 12,
+      "logical_processors_available_to_process": 12,
+      "logical_processor_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "system_ram_bytes": 16888963072,
+      "device_used": "CPU",
+      "execution": "local Jupyter kernel",
+      "gpu_model": "not applicable (CPU benchmark)",
+      "gpu_vram_bytes": null,
+      "software": {
+        "python": "3.14.6",
+        "scikit_learn": "1.7.2",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "joblib": "1.6.0",
+        "psutil": "7.2.2",
+        "matplotlib": "3.11.2"
+      },
+      "threads": {
+        "native_pool_limit": 1,
+        "environment_variables": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null,
+          "BLIS_NUM_THREADS": null
+        },
+        "active_native_pools": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "C:\\Users\\User\\OneDrive - ums.edu.my\\Documents\\ChatGPT\\NLP\\.phase6-deps\\numpy.libs\\libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+            "version": "0.3.34.237.2",
+            "threading_layer": "pthreads",
+            "architecture": "SkylakeX"
+          },
+          {
+            "user_api": "openmp",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "vcomp",
+            "filepath": "C:\\Users\\User\\OneDrive - ums.edu.my\\Documents\\ChatGPT\\NLP\\.phase6-deps\\sklearn\\.libs\\vcomp140.dll",
+            "version": null
+          },
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "C:\\Users\\User\\OneDrive - ums.edu.my\\Documents\\ChatGPT\\NLP\\.phase6-deps\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+            "version": "0.3.31.dev",
+            "threading_layer": "pthreads",
+            "architecture": "SkylakeX"
+          }
+        ]
+      },
+      "timer": {
+        "name": "perf_counter_ns",
+        "resolution_seconds": 1e-07
+      },
+      "protocol": {
+        "seed": 42,
+        "training_repeats": 5,
+        "first_observed_loads": 1,
+        "repeated_loads": 9,
+        "single_review_rounds_per_mode": 5,
+        "batch_rounds_per_mode": 20,
+        "warmup_singles_per_mode": 20,
+        "warmup_batches_per_mode": 3,
+        "target_rss_sample_interval_ms": 5.0,
+        "single_batch_size": 1,
+        "full_batch_size": 200
+      },
+      "protected_sha256": {
+        "models/baseline_pipeline.joblib": "38686d1acd58cc109d7c423832e67017cc9e258c62eee65004040548b192df4e",
+        "results/baseline_model_config.json": "37e6699ae7f358eb50e2ddcee50274f61ba91b52e1a845ff76fc9748816a1498",
+        "results/baseline_predictions.csv": "5106a9bbfc62b87a165e429699f15a7e5b3921767d7d6cf4bdcdeca7fe69b7f2",
+        "src/preprocessing.py": "6468411c67f17b6b729a254e057180e858baec6e1ef011f7741ffab6cda6371f",
+        "Dataset/bm-imdb.json": "e697238e3cc588226176c95575fc137f40daa7e4f161991f0ee15083fd4cee0f",
+        "Dataset/processed/combined_cleaned.csv": "9033c8d24751f9b9f54f0c95d541d3c6e7895a9c5be6001a98b1153a8f029b09",
+        "Dataset/processed/english_cleaned.csv": "ca9ab3cdea206c4c11314fb10a0f38a1f8cfff809b8b86d8d0ddbbf81b1e44a2",
+        "Dataset/processed/malay_cleaned.csv": "86bb90e431500e7ebc253a75d676c7c557c3cba2267840e962c661920858187d",
+        "Dataset/splits/test.csv": "15d0d07a62d6c8a4d4a9797a2cf294d26d739404c1da4e5c26751a94edd08206",
+        "Dataset/splits/train.csv": "d6d816339f1c2c72181f2c58c013a3782982c75954c7718ca68e1fbdeccd743b",
+        "Dataset/splits/validation.csv": "4ee3d28e184337b0686fa893c1e48b9412937296901ce5ee19ea2f3f39091b14",
+        "Dataset/test-00000-of-00001.parquet": "b52e26e2f872d282ffac460bf9770b25ac6f102cda0e6ca7158df98c94e8b3da",
+        "Dataset/train-00000-of-00001.parquet": "db47d16b5c297cc0dd625e519c81319c24c9149e70e8496de5475f6fa928342c"
+      },
+      "model_artifact_bytes": 202601,
+      "checksum_verification": "Matched before and after",
+      "phase5_prediction_verification": "All timed single and batch predictions matched"
+    },
+    "definitions": {
+      "model_only": "TF-IDF transformation and Logistic Regression prediction on in-memory cleaned text.",
+      "with_cleaner": "Shared cleaning of raw original text, TF-IDF transformation and prediction.",
+      "throughput": "Total reviews processed divided by the total measured batch duration.",
+      "training": "Five temporary selected-configuration fits. No Phase 4 grid elapsed time was recorded.",
+      "loading": "First observed load and repeated loads are separate. Filesystem cache was not reset.",
+      "memory": "Process RSS before/after the first load and in separate sampled workload passes. Includes the Python process, library pages, data and retained allocations. Sampled maxima may miss short-lived allocations and are not exact peaks."
+    }
+  },
+  "source_sha256": {
+    "results/baseline_model_config.json": "37e6699ae7f358eb50e2ddcee50274f61ba91b52e1a845ff76fc9748816a1498",
+    "results/split_summary.csv": "884312de77aeb95f9f79d583db86648a81cc2457b3293dec9d076778f0d5f8b9",
+    "results/baseline_validation_metrics.csv": "6caf0052c11b3a42a258b257525b3446a968706c9ed10f8e08452db0d2cd95d8",
+    "results/baseline_metrics.csv": "6bd61e3eb5dce85b67e09c8fb5c9f61812f388799ba953c14e296c6c442e41b9",
+    "results/baseline_classification_report.csv": "f6389e75ad6b45c89ea2ad87b637829e77dda44417eea8f524b2c8aad030c9da",
+    "results/baseline_predictions.csv": "5106a9bbfc62b87a165e429699f15a7e5b3921767d7d6cf4bdcdeca7fe69b7f2",
+    "results/computational_benchmark.csv": "0b13749d1d159ca093e543709b633f821479552c08961a2f2e85bf5070463e7e",
+    "results/baseline_benchmark_runs.csv": "0316b25b6f5518d22106ae3da86bf67aec9b3fb7ca27eb0a49b72de59f696347",
+    "results/benchmark_environment.json": "53b95df8f6048a742439f95606896e22fa9e4682446b8a51f9eb20ab9a27e774"
+  }
+}

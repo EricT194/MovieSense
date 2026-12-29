@@ -1,0 +1,51 @@
+{
+  "zero_shot": {
+    "instruction": "You label movie reviews written in English or Malay. Decide the reviewer's overall opinion of the film, even if the review is mixed or is only one sentence. Always answer in English with exactly one word: Positive or Negative.",
+    "examples": []
+  },
+  "few_shot": {
+    "instruction": "You label movie reviews written in English or Malay. Decide the reviewer's overall opinion of the film, even if the review is mixed or is only one sentence. Always answer in English with exactly one word: Positive or Negative.",
+    "examples": [
+      {
+        "review_id": "en/train/3593",
+        "text": "I did not expect much from this film, but boy-o-boy, I did not expect the movie to be this bad. Chris Rock is not showing a good act here, you can't get the feeling that his caracter is real, I think the movie would have been a bit better if it's drama or romantic scenes would have been a less part of the movie and more/better humor was involved. The movie is like the film makers were having a bad hangover making it. In the \"making of\" they don't show a single smile. This is a very bad film! I gave it three out of ten because of few smiles it gave me, but I did never laugh!",
+        "label": "Negative"
+      },
+      {
+        "review_id": "ms/negative/28",
+        "text": "Satu-satunya ketegangan yang saya rasa adalah kekecewaan pada betapa teruknya gadis-gadis itu.",
+        "label": "Negative"
+      },
+      {
+        "review_id": "en/train/7688",
+        "text": "Beyond dirt cheap, this shot-on-video exercise in ineptitude was difficult to get through. It's got the typical gore that you'd expect in a zombie movie, but none of the required atmosphere to make it worth while. What's strange is that this is an amateur German video, and the version I saw is English-dubbed! The dubbers seem to be American fans (penpals of the Germans?!) who can't decide whether they want to play it straight or turn it into a comedy. One character (a white German, of course) is dubbed by a black guy apparently, who speaks with thick ebonics! 'Kno wahm sayin', Comrad?",
+        "label": "Negative"
+      },
+      {
+        "review_id": "ms/positive/293",
+        "text": "sangat disyorkan untuk semua peringkat umur, walaupun kumpulan yang lebih muda mungkin tidak akan menghargai beberapa rujukan yang lebih halus, mereka pasti akan menghargai satu adegan galley khususnya!",
+        "label": "Positive"
+      },
+      {
+        "review_id": "en/train/23559",
+        "text": "I have been looking for this movie for so many years. I saw this move when I was nine and loved this movie. I called Disney all the movie stores and the net. No luck. What a waste it was a very good movie. It will be missed:(",
+        "label": "Positive"
+      },
+      {
+        "review_id": "ms/negative/159",
+        "text": "semua filem ini membuatkan anda menyaksikan kesemua pesalah ini membuat alasan untuk tindakan bodoh mereka selama 90 minit.",
+        "label": "Negative"
+      },
+      {
+        "review_id": "en/train/19700",
+        "text": "I have to agree with Cal-37 it's a great movie, specially for the family, Kelly Linch is beautiful, the little girl is really talented and cute, of course Jim Belushi has earned his strips! But want I really liked was the piano song, if you're a musician or not watch this movie just for that, you'll know which it is. \"You're Nobody Till Somebody Loves You\" Written by Russ Morgan, Larry Stock, and James Cavanaugh So have fun watching See ya, Nelson",
+        "label": "Positive"
+      },
+      {
+        "review_id": "ms/positive/194",
+        "text": "Saya selalu tahu bahawa errol flynn adalah seorang pelakon yang cemerlang kerana dia adalah pelakon kegemaran ayah saya, dan saya membesar menonton filem-filemnya sebagai seorang kanak-kanak.",
+        "label": "Positive"
+      }
+    ]
+  }
+}

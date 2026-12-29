@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Review Sentiment</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5d6678; --line:#d9dde5; --pos:#17734a; --neg:#b23a2e; --accent:#2f4b9c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4f5f8; color:var(--ink); font:16px/1.5 system-ui,"Segoe UI",sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:32px 16px; }
+  h1 { margin:0; font-size:1.7rem; }
+  p.sub { margin:4px 0 20px; color:var(--muted); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; }
+  label { font-weight:600; display:block; margin-bottom:8px; }
+  textarea { width:100%; min-height:130px; padding:12px; font:inherit; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  button { font:inherit; cursor:pointer; border-radius:8px; }
+  #go { margin-top:12px; background:var(--accent); color:#fff; border:0; padding:10px 22px; font-weight:600; }
+  #go:disabled { opacity:.6; cursor:wait; }
+  .examples { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; align-items:center; color:var(--muted); font-size:.9rem; }
+  .examples button { background:#fff; border:1px solid var(--line); padding:5px 10px; color:var(--ink); }
+  #label { font-size:2rem; font-weight:700; }
+  .Positive { color:var(--pos); } .Negative { color:var(--neg); }
+  .bar { height:12px; background:var(--neg); border-radius:6px; overflow:hidden; margin:10px 0 4px; }
+  .bar div { height:100%; background:var(--pos); }
+  .row { display:flex; justify-content:space-between; font-size:.9rem; }
+  .note { color:var(--muted); font-size:.85rem; margin:12px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Movie Review Sentiment</h1>
+  <p class="sub">English and Bahasa Melayu, using a fine-tuned XLM-RoBERTa model.</p>
+
+  <div class="card">
+    <label for="text">Movie review</label>
+    <textarea id="text" placeholder="Type or paste a review"></textarea>
+    <button id="go">Analyse</button>
+    <div class="examples">Examples:
+      <button data-text="A wonderful film with brilliant acting. I enjoyed every minute.">English, good</button>
+      <button data-text="The plot was boring and the ending made no sense at all.">English, bad</button>
+      <button data-text="Filem ini sangat menarik dan lakonannya hebat.">Malay, good</button>
+      <button data-text="Jalan cerita membosankan dan saya menyesal menontonnya.">Malay, bad</button>
+    </div>
+  </div>
+
+  <div class="card" id="result" hidden aria-live="polite">
+    <div id="label"></div>
+    <div id="bars">
+      <div class="bar"><div id="fill"></div></div>
+      <div class="row"><span id="pos"></span><span id="neg"></span></div>
+    </div>
+    <p class="note" id="info"></p>
+  </div>
+
+  <p class="note">The model always answers Positive or Negative, even for neutral or unrelated text. The percentages are model scores and have not been calibrated.</p>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  async function analyse() {
+    $('go').disabled = true;
+    try {
+      const response = await fetch('/predict', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ text: $('text').value }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      $('label').textContent = data.label;
+      $('label').className = data.label;
+      $('bars').hidden = false;
+      $('fill').style.width = (data.positive * 100) + '%';
+      $('pos').textContent = 'Positive ' + (data.positive * 100).toFixed(1) + '%';
+      $('neg').textContent = 'Negative ' + ((1 - data.positive) * 100).toFixed(1) + '%';
+      $('info').textContent = data.milliseconds.toFixed(0) + ' ms on ' + (data.device === 'cuda' ? 'GPU' : 'CPU') +
+        ', ' + data.tokens + ' tokens' + (data.truncated ? ' (long review: only the start and end were read)' : '');
+    } catch (error) {
+      $('label').textContent = error.message;
+      $('label').className = '';
+      $('bars').hidden = true;
+      $('info').textContent = '';
+    }
+    $('result').hidden = false;
+    $('go').disabled = false;
+  }
+  $('go').addEventListener('click', analyse);
+  document.querySelectorAll('[data-text]').forEach(button => button.addEventListener('click', () => {
+    $('text').value = button.dataset.text;
+    analyse();
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+run_name,model,revision,max_length,truncation,learning_rate,batch_size,epochs,weight_decay,warmup_ratio,seed,best_epoch,overall_macro_f1,en_macro_f1,ms_macro_f1,training_seconds
+xlmr-head256,xlm-roberta-base,main,256,head,2e-05,16,4,0.01,0.1,42,3,0.846683354192741,0.8449857639987346,0.846795205836373,406.2
+xlmr-headtail256,xlm-roberta-base,main,256,head_tail,2e-05,16,4,0.01,0.1,42,3,0.8721794704578062,0.8670007307652156,0.8773466833541927,399.5
+xlmr-head256-lr3e5,xlm-roberta-base,main,256,head,3e-05,16,4,0.01,0.1,42,2,0.8571279808393211,0.8571428571428571,0.8570833333333333,401.8

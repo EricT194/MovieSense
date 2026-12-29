@@ -1,0 +1,17 @@
+# Shared computational benchmarking protocol
+
+Use the same 200 test reviews for the baseline, Arif's multilingual Transformer and Vino's LLM evaluation. Verify the test CSV hash against the frozen model configuration. Retain review IDs and languages to align results. Record the model version, run date, OS, CPU, available logical processors, RAM, actual device, GPU and VRAM if used, software versions, thread settings and local or remote deployment. Use comparable hardware and execution conditions where feasible.
+
+| Measurement | Timing boundary and repeats | Report |
+|---|---|---|
+| Training | Start immediately before fit or fine-tuning and stop after completion. State whether tokenisation or feature fitting is included. Repeat five times when feasible. Keep one selected fit separate from the search time. | Seconds, count, mean, median, sample standard deviation. |
+| Loading | Start before opening or deserializing and end when the model is ready. State whether device transfer is included. Record the first observed load and at least five repeated loads where applicable. Document cache conditions. | Milliseconds, first observation and repeated mean, median and sample standard deviation. |
+| Individual inference | Warm up, then predict one review per call over at least five rounds of the 200 reviews when feasible. Synchronize GPU before and after timed work as applicable. Keep data loading and export outside the timer. | Milliseconds per review. Report mean, median and P95 overall and by language. |
+| Batch inference | Warm up, then measure at least ten full 200-review batches if supported. For smaller batches, report actual batch size and separately label any time to process the complete dataset. | Milliseconds per batch, mean, median and sample standard deviation. Report throughput as completed reviews divided by summed elapsed seconds. |
+| Size and memory | Measure actual serialized artifact bytes and process or device memory where available. Record RSS sampling interval and scope. Sample in an untimed pass to avoid adding overhead to latency measurements. | Bytes and MiB. Label sampled maxima as sampled, and mark unavailable readings explicitly. |
+
+For local models, define whether each measurement includes the shared cleaner, tokenisation, device transfers, forward pass, generation and output parsing. The baseline times TF-IDF transformation and prediction in model-only mode. The raw-input mode adds the shared cleaner. Record precision, padding, truncation, batch size and device for Transformer measurements.
+
+For remote API models, record the model version, prompt variant, shot count, output limits, request concurrency, streaming behaviour and treatment of retries or failures. Client-observed latency includes network transit and any server queuing and processing. State whether prompt construction and response parsing are timed, and distinguish time to first token from full-response latency. Mark unavailable provider training time, model size, memory usage and internal latency as unavailable. A measured client RSS value describes the client process.
+
+Save raw observations, units, repeat numbers, batch sizes, environment and timing boundaries. Compute single-review statistics from individually timed calls. Retain test prediction alignment by review ID. Treat measurements from different hardware or deployment conditions as descriptive comparisons.
