@@ -48,3 +48,18 @@ MovieSense/
 │   ├── moviesense_app.py
 │   └── moviesense_evaluation/
 └── README.md
+
+## Latest Qwen Integration Verification
+
+Qwen3-4B-Instruct was successfully tested through the integrated
+Streamlit application using a fresh GitHub clone.
+
+- GPU: NVIDIA Tesla T4
+- Prediction: Positive
+- Prediction score: N/A
+- Inference latency: 1484.30 ms
+- Application exceptions: 0
+
+All three sentiment analysis models passed integrated inference
+testing in the reconstructed application.
+
