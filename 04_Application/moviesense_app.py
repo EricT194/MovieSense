@@ -1,20 +1,31 @@
 
 import sys
 import time
-sys.path.insert(0, "/content/moviesense_llm/llm_handover")
+from pathlib import Path
+
 import streamlit as st
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 # =====================================================
-# IMPORT EXISTING PROJECT COMPONENTS
+# GITHUB REPOSITORY PATHS
 # =====================================================
 
-sys.path.insert(0, "/content/moviesense_shared")
-sys.path.insert(0, "/content")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+BASELINE_DIR = REPO_ROOT / "01_Baseline_and_Integration"
+TRANSFORMER_DIR = REPO_ROOT / "02_Transformer"
+LLM_DIR = REPO_ROOT / "03_LLM"
+APP_DIR = REPO_ROOT / "04_Application"
+
+sys.path[:0] = [
+    str(TRANSFORMER_DIR / "src"),
+    str(BASELINE_DIR),
+    str(LLM_DIR),
+]
 
 from preprocessing import clean_text
 from common import encode, collate, predict, LABELS, DEVICE
-from moviesense_baseline.src.baseline_predict import predict_sentiment
+from src.baseline_predict import predict_sentiment
 
 
 # =====================================================
@@ -22,8 +33,7 @@ from moviesense_baseline.src.baseline_predict import predict_sentiment
 # =====================================================
 
 TRANSFORMER_PATH = (
-    "/content/moviesense_transformer/"
-    "01_ARIF_Transformer/models/xlmr-headtail256"
+    TRANSFORMER_DIR / "models" / "xlmr-headtail256"
 )
 
 
@@ -129,6 +139,16 @@ def load_llm_predictor():
     return original_predict
 
 def predict_llm(text):
+    import torch
+
+    if not torch.cuda.is_available():
+        st.warning(
+            "GPU unavailable. Qwen3 requires additional "
+            "computational resources. Please use the "
+            "Baseline or XLM-RoBERTa model."
+        )
+        st.stop()
+
     predictor = load_llm_predictor()
     start = time.perf_counter()
     sentiment = predictor(text, setup="zero_shot")
@@ -261,7 +281,7 @@ elif page == "Model Evaluation":
     st.subheader("Model Evaluation")
     st.caption("Held-out test set: 200 English and Malay reviews.")
 
-    evaluation_dir = Path("/content/moviesense_evaluation")
+    evaluation_dir = APP_DIR / "moviesense_evaluation"
 
     baseline = pd.read_csv(
         evaluation_dir / "baseline_metrics.csv"
