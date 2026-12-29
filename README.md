@@ -1,71 +1,50 @@
 # MovieSense: Bilingual Movie Review Sentiment Analysis
 
-MovieSense is a Natural Language Processing (NLP) group project that investigates English and Malay movie review sentiment classification using three different approaches.
+MovieSense is a Natural Language Processing (NLP) group project that investigates sentiment classification of English and Malay movie reviews using traditional machine learning, transformer-based learning, and large language model approaches.
 
-The project integrates the models into an interactive Streamlit application that allows users to enter a movie review and obtain a sentiment prediction.
+The project integrates three sentiment analysis models into an interactive Streamlit application, allowing users to enter a movie review, select a model, and obtain a sentiment prediction.
 
 ## 1. Project Objectives
 
-- Perform sentiment classification on English and Malay movie reviews.
-- Compare traditional machine learning, transformer-based and large language model approaches.
+- Classify English and Malay movie reviews into Positive or Negative sentiment.
+- Compare traditional machine learning, fine-tuned transformer, and large language model approaches.
 - Evaluate predictive performance and computational efficiency.
-- Integrate the models into an interactive web application.
+- Integrate the models into a single interactive web application.
+- Demonstrate the relationship between model performance and computational requirements.
 
 ## 2. Sentiment Analysis Models
 
-| Model | Approach |
-|-------|----------|
-| TF-IDF + Logistic Regression | Traditional Machine Learning |
-| XLM-RoBERTa | Fine-tuned Transformer |
-| Qwen3-4B | Large Language Model and Prompting |
+| Model | Approach | Implementation |
+|---|---|---|
+| TF-IDF + Logistic Regression | Traditional Machine Learning | Scikit-learn |
+| XLM-RoBERTa | Supervised Transformer Fine-tuning | Hugging Face and PyTorch |
+| Qwen3-4B-Instruct | Large Language Model Prompting | Hugging Face and PyTorch |
 
-## 3. Application Features
+Each model operates independently. The application does not combine their predictions.
 
-- English and Malay movie review input.
-- Individual model selection.
-- Positive and Negative sentiment prediction.
-- Confidence score where available.
-- Inference latency display.
-- Model evaluation and comparison dashboard.
+## 3. Repository Structure
 
-## 4. Repository Structure
-
-- `01_Baseline_and_Integration/` - Baseline model, preprocessing, results and visualisations.
-- `02_Transformer/` - Transformer training, datasets, evaluation and benchmarks.
-- `03_LLM/` - LLM prompting, prediction, evaluation and benchmarks.
-- `04_Application/` - Integrated Streamlit application and evaluation data.
-
-## 5. Technologies
-
-- Python
-- Scikit-learn
-- Hugging Face Transformers
-- PyTorch
-- Streamlit
-- Google Colab
-- ngrok
-
-## 6. Model Files
-
-The large XLM-RoBERTa model checkpoint is not included in this repository due to its file size and must be obtained separately for transformer inference.
-
-The trained baseline model pipeline is included.
-
-## 7. Experimental Results
-
-Individual model evaluation results and computational benchmarks are provided in their respective component directories.
-
-## 8. Application Deployment
-
-The application was designed for deployment using Google Colab, Streamlit and ngrok. The public URL is session-dependent.
-
-## 9. Limitations
-
-- Binary sentiment classification.
-- Hardware requirements for large language model inference.
-- Session-dependent deployment.
-- External transformer model checkpoint requirements.
-
-## 10. Documentation
-
-Refer to the README files within each component directory for further implementation details.
+```text
+MovieSense/
+├── 01_Baseline_and_Integration/
+│   ├── models/
+│   ├── src/
+│   ├── results/
+│   └── requirements.txt
+├── 02_Transformer/
+│   ├── Dataset/
+│   ├── src/
+│   ├── app/
+│   ├── results/
+│   └── requirements.txt
+├── 03_LLM/
+│   ├── llm_predict.py
+│   ├── llm_eval.py
+│   ├── prompts.json
+│   ├── model_config.json
+│   ├── results/
+│   └── requirements.txt
+├── 04_Application/
+│   ├── moviesense_app.py
+│   └── moviesense_evaluation/
+└── README.md
